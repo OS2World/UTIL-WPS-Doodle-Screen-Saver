@@ -632,6 +632,21 @@ SSDPMSDECLSPEC int SSDPMSCALL SSDPMS_Initialize(void) /*FOLD00*/
     return SSDPMS_NOERROR;
   }
 
+  // Banana Video: export 2 of the driver has the same interface as Panorama's
+  if (!DosQueryModuleHandle("BANANAHW", &hmod))
+  {
+    if (DosQueryProcAddr(hmod, 2, NULL, (PFN*)&DpmsAdr))
+    {
+      AddLog("[SSDPMS_Initialize] : this Banana driver has no DPMS function.\n");
+      return SSDPMS_ERROR_SERVICEUNAVAILABLE;
+    }
+
+    AddLog("[SSDPMS_Initialize] : Banana DPMS support initialized.\n");
+    UsePano = 1;
+    bInitialized = TRUE;
+    return SSDPMS_NOERROR;
+  }
+
   // Panorama
   if (!DosQueryModuleHandle("VBE2GRAD", &hmod))
   {
