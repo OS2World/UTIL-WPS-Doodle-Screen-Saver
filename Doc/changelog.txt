@@ -1,5 +1,9 @@
 ChangeLog File:
 
+* Not yet released
+  - Support DPMS on the Banana Video driver (BANANAHW), requires
+     Banana Video 0.3 or newer
+
 * v2.5 : 2024.02.16
   - Update libpng and zlib for PrettyClock
   - Properties help rewrite from Alfredo Fernández Díaz
